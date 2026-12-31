@@ -23,13 +23,7 @@ button{font:15px/1 Dg,"Nirmala UI",sans-serif;height:44px;min-width:44px;padding
 button svg{width:26px;height:22px;display:block;fill:currentColor;shape-rendering:crispEdges}button:hover svg{fill:#ffc860}
 @media(max-width:380px){#bar>div{gap:11px}#lang button{font-size:14px;padding-inline:8px}}
 button:active{transform:translateY(2px)}button:focus-visible{outline:3px solid #fff1dc;outline-offset:5px;z-index:1}
-/* the optional name: a small button once the greeting is up, then a box high on the screen, clear of the phone's keyboard */
-#ask{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(78px + env(safe-area-inset-bottom,0px));display:flex;gap:4px}
-#ask button{padding:3px 14px 0;white-space:nowrap}#ask #askno,#nm #nmno{padding:0}
-#nm{position:absolute;left:50%;top:max(24px,9%);transform:translateX(-50%);width:min(340px,100% - 32px);padding:16px;display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;background:#2a1034;box-shadow:0 -4px #7c2a52,0 4px #260719,-4px 0 #4a1236,4px 0 #4a1236}
-#nm label{font-size:18px}#nm input{grid-column:1/-1;width:100%;height:48px;padding:3px 12px 0;border:0;border-radius:0;outline:3px solid #ffc860;background:#fff4dc;color:#5a1236;font:20px/1.4 Dg,"Nirmala UI",sans-serif;-webkit-user-select:text;user-select:text;touch-action:manipulation}
-#nm #nmok{grid-column:1/-1;background:#ff8a1f;color:#3a1020;font-size:17px;padding-top:3px}
-[hidden]{display:none!important}
+[hidden]{display:none}
 /* left alone for a few seconds, the buttons fade and only a faint sound icon stays; they keep their place for the keyboard */
 #lang,#again{transition:opacity .15s}#snd{transition:background-color .15s,box-shadow .15s}#snd svg{transition:opacity .15s;filter:drop-shadow(0 0 1px #2a1034) drop-shadow(0 1px 1px #2a1034)}
 .quiet #bar *{pointer-events:none}.quiet #lang,.quiet #again{opacity:0;transition-duration:.8s}
@@ -44,8 +38,6 @@ button:active{transform:translateY(2px)}button:focus-visible{outline:3px solid #
     <p id="p">सूर्यावर टॅप करा, पतंग ओढा</p>
     <span id="say"></span>
   </section>
-  <div id="ask" hidden><button id="askgo" type="button"></button><button id="askno" type="button"></button></div>
-  <form id="nm" hidden><label id="nml" for="nmi"></label><button id="nmno" type="button"></button><input id="nmi" type="text" maxlength="24" autocomplete="given-name" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="done"><button id="nmok" type="submit"></button></form>
   <div id="bar"><div><button id="snd" type="button" aria-label="आवाज बंद करा"></button><button id="again" type="button" aria-label="पुन्हा पाहा"></button></div>
     <div id="lang" role="group" aria-label="भाषा / भाषा / Language"><button type="button" data-l="mr" lang="mr">मराठी</button><button type="button" data-l="hi" lang="hi">हिंदी</button><button type="button" data-l="en" lang="en">English</button></div></div>
 </div>
@@ -54,11 +46,11 @@ button:active{transform:translateY(2px)}button:focus-visible{outline:3px solid #
 /* Words drawn as pixels: change them here */
 const TEXT={
  mr:{YEAR:'२०२७',TAP:'सुरू करण्यासाठी टॅप करा',HINT:'लाल काटा १२ वर आणा',HEAD:['नवीन वर्षाच्या','हार्दिक शुभेच्छा'],BODY:['२०२७ हे वर्ष तुम्हाला सुखाचे,','समृद्धीचे आणि आनंदाचे जावो.'],FROM:'~ पाटील परिवार',PLAY:'सूर्यावर टॅप करा, पतंग ओढा',WISH:['आनंद','आरोग्य','यश','समृद्धी','प्रेम','शांती'],
-  NUM:['१२','१','२','३','४','५','६','७','८','९','१०','११'],off:'आवाज बंद करा',on:'आवाज सुरू करा',again:'पुन्हा पाहा',to:n=>n+' यांना',ask:'तुमचं नाव लिहा',ok:'ठीक आहे',no:'नको',stage:'घड्याळाचा लाल काटा १२ वर आणा. उजवा बाण किंवा एंटर दाबा.'},
+  NUM:['१२','१','२','३','४','५','६','७','८','९','१०','११'],off:'आवाज बंद करा',on:'आवाज सुरू करा',again:'पुन्हा पाहा',to:n=>n+' यांना',stage:'घड्याळाचा लाल काटा १२ वर आणा. उजवा बाण किंवा एंटर दाबा.'},
  hi:{YEAR:'२०२७',TAP:'शुरू करने के लिए टैप करें',HINT:'लाल सुई १२ पर लाएँ',HEAD:['नए साल की','हार्दिक शुभकामनाएँ'],BODY:['२०२७ आपके लिए सुख, समृद्धि','और आनंद लेकर आए।'],FROM:'~ पाटील परिवार',PLAY:'सूरज पर टैप करें, पतंग खींचें',WISH:['आनंद','सेहत','सफलता','समृद्धि','प्रेम','शांति'],
-  NUM:['१२','१','२','३','४','५','६','७','८','९','१०','११'],off:'आवाज़ बंद करें',on:'आवाज़ चालू करें',again:'फिर से देखें',to:n=>'प्रिय '+n+',',ask:'अपना नाम लिखें',ok:'ठीक है',no:'रहने दें',stage:'घड़ी की लाल सुई १२ पर लाएँ. दायाँ तीर या एंटर दबाएँ.'},
+  NUM:['१२','१','२','३','४','५','६','७','८','९','१०','११'],off:'आवाज़ बंद करें',on:'आवाज़ चालू करें',again:'फिर से देखें',to:n=>'प्रिय '+n+',',stage:'घड़ी की लाल सुई १२ पर लाएँ. दायाँ तीर या एंटर दबाएँ.'},
  en:{YEAR:'2027',TAP:'Tap to begin',HINT:'Drag the red hand to 12',HEAD:['Happy','New Year!'],BODY:['May 2027 bring you health,','happiness and prosperity.'],FROM:'~ Patil Parivar',PLAY:'Tap the sun, drag the kites',WISH:['Joy','Health','Success','Prosperity','Love','Peace'],
-  NUM:['12','1','2','3','4','5','6','7','8','9','10','11'],off:'Turn sound off',on:'Turn sound on',again:'Play again',to:n=>'Dear '+n+',',ask:'Add your name',ok:'Done',no:'No thanks',stage:'Bring the red clock hand to 12. Press the right arrow or Enter.'}};
+  NUM:['12','1','2','3','4','5','6','7','8','9','10','11'],off:'Turn sound off',on:'Turn sound on',again:'Play again',to:n=>'Dear '+n+',',stage:'Bring the red clock hand to 12. Press the right arrow or Enter.'}};
 let YEAR,TAP,HINT,HEAD,BODY,FROM,PLAY,WISH,NUM,lang='mr',name='';
 const clean=n=>[...String(n||'').normalize('NFC').replace(/[^\p{L}\p{M}\p{N} .'’&\u200c\u200d-]/gu,' ').replace(/\s+/g,' ').trim()].slice(0,24).join('').trim();
 /* Painted layers, each in a night (n) and dawn (d) version */
@@ -264,34 +256,26 @@ function rocket(a,Y,c,e){rockets.push({x:a*W,y:Y,c,e,t:0})}
 const CUES=[[0,()=>{toll();bell=1;petals(cx,70,60,200)}],[.15,()=>rocket(.17,62,'#ffc83d','#ff7a3c')],[.5,()=>rocket(.83,48,'#ff6f61','#ffd0a0')],[.95,()=>rocket(.13,120,'#6fd6cf','#c8fff0')],[1.2,()=>{toll();bell=1}],[1.35,()=>rocket(.87,112,'#ff9ecb','#d8447f')],[1.7,()=>rocket(.5,34,'#ffc83d','#ff7a3c')],[2.4,()=>{toll();bell=1}],
   [3.5,()=>{stage.classList.add('done');$('msg').removeAttribute('aria-hidden')}],[4.1,()=>petals(cx,250,50,240)]];
 function strike(){m=60;goal=null;drag=null;T=0;fired=0;cv.style.cursor='default'}
-function reset(){box(false);T=-1;played=false;tipA=1;m=START;goal=null;d=cam=bell=0;P.length=rockets.length=shots.length=0;wishT=9;wish=-1;held=null;KS.forEach(o=>Object.assign(o,{ox:0,oy:0,vx:0,vy:0,cut:-1,born:0,z:0}));stage.classList.remove('done');$('msg').setAttribute('aria-hidden','true');stage.focus({preventScroll:true})}
+function reset(){T=-1;played=false;tipA=1;m=START;goal=null;d=cam=bell=0;P.length=rockets.length=shots.length=0;wishT=9;wish=-1;held=null;KS.forEach(o=>Object.assign(o,{ox:0,oy:0,vx:0,vy:0,cut:-1,born:0,z:0}));stage.classList.remove('done');$('msg').setAttribute('aria-hidden','true');stage.focus({preventScroll:true})}
 function setM(v){v=cl(v,START,60);if(Math.floor(v)!==Math.floor(m))tick();m=v;if(m>59.4)strike()}
 function bless(){played=true;wish=(wish+1)%WISH.length;wishT=0;if(!RM)spinV=7;[659,831,988,1319].forEach((f,i)=>tone(f,.13,1.1,i*.08));petals(cx,sunY,34,180);$('say').textContent=WISH[wish]}
 function under(p){if(T<5)return null;let best=null,bd=1e9;KS.forEach((o,i)=>{const q=Math.hypot(p[0]-o.x,p[1]-o.y);if(o.cut<0&&o.z&&q<Math.max(24/px,o.z*1.35)&&q<bd){bd=q;best={kite:i}}});
-  if(best)return best;const o=laid&&laid.rows.find(v=>v.i===4);if(name&&o&&Math.abs(p[1]-o.y)<Math.max(9,20/px)&&Math.abs(p[0]-cx)<word(o.t,o.z,o.c,'#fff4dc').w/4+6)return{name:1};if(Math.hypot(p[0]-cx,p[1]-sunY)<sunR*1.15)return{sun:1};if(Math.abs(p[0]-cx)<48&&p[1]>PAN+34)return{bell:1};return null}
+  if(best)return best;if(Math.hypot(p[0]-cx,p[1]-sunY)<sunR*1.15)return{sun:1};if(Math.abs(p[0]-cx)<48&&p[1]>PAN+34)return{bell:1};return null}
 const nudge=()=>{if(T<0)goal=cl((goal??m)+5,START,60)};
-for(const e of['gesturestart','gesturechange','gestureend','dblclick','contextmenu','selectstart'])document.addEventListener(e,v=>{if(v.target.id!=='nmi')v.preventDefault()},{passive:false});
+for(const e of['gesturestart','gesturechange','gestureend','dblclick','contextmenu','selectstart'])document.addEventListener(e,v=>v.preventDefault(),{passive:false});
 document.addEventListener('touchmove',v=>v.preventDefault(),{passive:false});
 document.addEventListener('touchstart',v=>{if(v.touches.length>1||v.target===cv)v.preventDefault()},{passive:false});
 const pos=e=>{const b=cv.getBoundingClientRect();return[(e.clientX-b.left)/b.width*W,(e.clientY-b.top)/b.height*H]},near=p=>Math.hypot(p[0]-cx,p[1]-dy)<R*1.3;
-cv.onpointerdown=e=>{if(e.isPrimary===false)return;const p=pos(e);audio();if(!$('nm').hidden){box(false);return}
+cv.onpointerdown=e=>{if(e.isPrimary===false)return;const p=pos(e);audio();
   if(T<0&&near(p)){drag={id:e.pointerId,a:Math.atan2(p[1]-dy,p[0]-cx),mv:0,g:goal};goal=null;try{cv.setPointerCapture(e.pointerId)}catch(_){}cv.style.cursor='grabbing'}
   else if(T<0){if(p[1]<190){shots.push({t:0,x:p[0],y:p[1],v:(p[0]<cx?1:-1)*W*.55});tone(1568,.06,.7);tone(2093,.05,.9,.09)}}
-  else if(T>5){const u=under(p);if(!u)petals(p[0],p[1],26,120);else if(u.name)rename=true;else if(u.sun)bless();else if(u.bell){toll();bell=1}else{played=true;held={id:e.pointerId,i:u.kite,x:p[0],y:p[1]};try{cv.setPointerCapture(e.pointerId)}catch(_){}cv.style.cursor='grabbing'}}};
+  else if(T>5){const u=under(p);if(!u)petals(p[0],p[1],26,120);else if(u.sun)bless();else if(u.bell){toll();bell=1}else{played=true;held={id:e.pointerId,i:u.kite,x:p[0],y:p[1]};try{cv.setPointerCapture(e.pointerId)}catch(_){}cv.style.cursor='grabbing'}}};
 cv.onpointermove=e=>{const p=pos(e);if(held){if(e.pointerId===held.id){held.x=p[0];held.y=p[1]}return}
   if(drag&&e.pointerId===drag.id){const a=Math.atan2(p[1]-dy,p[0]-cx);let q=a-drag.a;q=Math.atan2(Math.sin(q),Math.cos(q));if(Math.hypot(p[0]-cx,p[1]-dy)>5){drag.mv+=Math.abs(q);setM(m+q/TAU*60)}if(drag)drag.a=a}
   else if(T<0)cv.style.cursor=near(p)?'grab':'default';else{const u=under(p);cv.style.cursor=u?u.kite>=0?'grab':'pointer':'default'}};
-cv.onpointerup=cv.onpointercancel=e=>{if(rename){rename=false;if(e.type==='pointerup')box(true)}if(held&&e.pointerId===held.id){held=null;cv.style.cursor='default'}if(!drag)return;if(drag.mv<.03&&e.type==='pointerup'&&begun){goal=drag.g;nudge()}drag=null;cv.style.cursor='grab'};
+cv.onpointerup=cv.onpointercancel=e=>{if(held&&e.pointerId===held.id){held=null;cv.style.cursor='default'}if(!drag)return;if(drag.mv<.03&&e.type==='pointerup'&&begun){goal=drag.g;nudge()}drag=null;cv.style.cursor='grab'};
 stage.onkeydown=e=>{if(e.target!==stage)return;if(['Enter',' ','ArrowRight','ArrowUp'].includes(e.key)){e.preventDefault();audio();T>5?bless():nudge()}};
 $('again').onclick=reset;
-/* the visitor's name is drawn as plain text and stays on this phone; a personal link carries it after the #, which browsers do not send to the server */
-let noName=false,rename=false;
-function setName(n,keep){name=clean(n);if(keep)try{name?localStorage.setItem('card-name',name):localStorage.removeItem('card-name')}catch(e){}setLang(lang)}
-function box(open){const f=$('nm');if(f.hidden!==open)return;f.hidden=!open;if(open){$('ask').hidden=true;$('nmi').value=name;$('nmi').focus({preventScroll:true})}else{$('nmi').blur();scrollTo(0,0);setTimeout(()=>scrollTo(0,0),300)}}
-function askName(){const h=!(T>6.5&&!name&&!noName&&$('nm').hidden);if($('ask').hidden!==h)$('ask').hidden=h}
-$('askgo').onclick=()=>box(true);$('askno').onclick=()=>noName=true;$('nmno').onclick=()=>{noName=true;box(false)};
-$('nmi').onkeydown=e=>{if(e.key==='Escape')box(false)};
-$('nm').onsubmit=e=>{e.preventDefault();const n=clean($('nmi').value);box(false);if(n===name)return;setName(n,true);if(n){[659,831,988,1319].forEach((f,i)=>tone(f,.13,1.1,i*.08));petals(cx,sunY+sunR,44,190)}};
 /* the buttons rest when nobody touches the card. The tap that wakes them only wakes them */
 const FIRST=7000,REST=4500,bar=$('bar'),HOVER=matchMedia('(hover:hover)').matches;
 let quiet=false,restAt=Infinity,woke=false;
@@ -308,9 +292,9 @@ const SPK=['....#','...##','..###','#####','#####','#####','#####','#####','..##
 const REL=['...#####...#','.##.....##.#','.#........##','#.......####','#...........','#...........','#..........#','.#........#.','.##......##.','...######...'];
 const icon=(rows,w)=>`<svg viewBox="0 0 ${w} ${rows.length}" aria-hidden="true">${rows.map((t,j)=>[...t].map((c,i)=>c==='#'?`<path d="M${i} ${j}h1v1h-1z"/>`:'').join('')).join('')}</svg>`;
 function sndIcon(){$('snd').innerHTML=icon(SPK.map((t,i)=>t+(on?WAV:CRS)[i]),13);$('snd').setAttribute('aria-label',TEXT[lang][on?'off':'on']);$('snd').title=TEXT[lang][on?'off':'on']}
-function setLang(l,keep){if(!TEXT[l])l='mr';lang=l;const t=TEXT[l];({YEAR,TAP,HINT,HEAD,BODY,FROM,PLAY,WISH,NUM}=t);laid=null;document.documentElement.lang=l;stage.setAttribute('aria-label',t.stage);$('h').textContent=(name?t.to(name)+' ':'')+HEAD.join(' ');$('askgo').textContent=$('nml').textContent=t.ask;$('nmok').textContent=t.ok;for(const i of['askno','nmno'])$(i).setAttribute('aria-label',t.no);$('b').textContent=BODY.join(' ');$('f').textContent=FROM;$('p').textContent=PLAY;$('again').setAttribute('aria-label',t.again);$('again').title=t.again;sndIcon();
+function setLang(l,keep){if(!TEXT[l])l='mr';lang=l;const t=TEXT[l];({YEAR,TAP,HINT,HEAD,BODY,FROM,PLAY,WISH,NUM}=t);laid=null;document.documentElement.lang=l;stage.setAttribute('aria-label',t.stage);$('h').textContent=(name?t.to(name)+' ':'')+HEAD.join(' ');$('b').textContent=BODY.join(' ');$('f').textContent=FROM;$('p').textContent=PLAY;$('again').setAttribute('aria-label',t.again);$('again').title=t.again;sndIcon();
   document.querySelectorAll('#lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));if(keep)try{localStorage.setItem('card-lang',l)}catch(e){}}
-$('again').innerHTML=icon(REL,12);$('askno').innerHTML=$('nmno').innerHTML=icon(['#.....#','.#...#.','..#.#..','...#...','..#.#..','.#...#.','#.....#'],7);
+$('again').innerHTML=icon(REL,12);
 $('lang').onclick=e=>{const b=e.target.closest('button');if(b)setLang(b.dataset.l,true)};
 $('snd').onclick=()=>{on=!on;if(on)audio();else if(ac)ac.suspend();sndIcon()};
 
@@ -319,7 +303,7 @@ const LAY=W=>W<235?{two:1,z:[56,28,38,22],w:[.9,.92,.8,.8],gap:[6,11,5,10,8]}:W<
 let laid=null,tipA=1,played=false;
 function layout(){const g=LAY(W),I1='#5a1236',E1='#fff4dc',RED='#a81f2e',top=sunY+sunR*1.5,end=PAN+1;
   const L=g.two?HEAD:[HEAD.join(' ')],B=g.two?BODY:[BODY.join(' ')],N=name?TEXT[lang].to(name):'',T4=[L,B,[FROM],[PLAY],[N]],z=T4.map((t,i)=>fit(t,g.z[i]??g.z[2]+4,W*2*(g.w[i]??.88)));let rows,h;
-  for(let q=1;q>.5;q-=.04){const e=z.map(v=>Math.max(14,Math.floor(v*q)));rows=[];h=0;const add=(t,i,gap)=>{const c=i===2||i===4?RED:I1,k=word(t,e[i],c,E1).h;if(rows.length)h+=gap*q;rows.push({t,i,z:e[i],y:h+k/2,c,tip:i===3});h+=k};
+  for(let q=1;q>.5;q-=.04){const e=z.map(v=>Math.max(14,Math.floor(v*q)));rows=[];h=0;const add=(t,i,gap)=>{const c=i===2||i===4?RED:I1,k=word(t,e[i],c,E1).h;if(rows.length)h+=gap*q;rows.push({t,z:e[i],y:h+k/2,c,tip:i===3});h+=k};
     if(N)add(N,4,0);L.forEach((t,i)=>add(t,0,i?g.gap[0]:9));B.forEach((t,i)=>add(t,1,i?g.gap[2]:g.gap[1]));add(FROM,2,g.gap[3]);add(PLAY,3,g.gap[4]);if(h<=end-top)break}
   const o=top+Math.max(0,(end-top-h)*.42);rows.forEach(v=>v.y+=o);laid={W,rows}}
 function head(dt){const a=sm(3.4,4.3,T);if(a<=0)return;if(!laid||laid.W!==W)layout();tipA=cl(tipA+(played?-dt:dt));const o=r0((1-a)*8);
@@ -335,17 +319,17 @@ function frame(now){
   music();back();shooting(dt);rays();clouds();if(k>.55)dial(k);far();palms();front();if(k<=.55)dial(k);
   birds();kites(dt);head(dt);parts(dt);
   const h=1-sm(0,.6,T);if(h>0){let s=W<235?40:W<400?46:52;const t=begun||drag||T>=0?HINT:TAP;while(s>16&&word(t,s,'#fff4dc','#2a1034').w>W*2*.92)s--;say(t,s,cx,W<235?254:258,'#fff4dc','#2a1034',t===TAP&&!RM?h*(.9+.1*Math.sin(time*4)):h)}
-  askName();rest(now);requestAnimationFrame(frame);
+  rest(now);requestAnimationFrame(frame);
 }
 /* starting language: the link, then an earlier choice, then the phone. Many phones in India are set to English
    whatever their owner speaks, so English is chosen only outside India; everything else falls back to Marathi */
 function phoneLang(){const L=(navigator.languages?.length?[...navigator.languages]:[navigator.language||'']).map(l=>l.toLowerCase()),own=L.map(l=>l.split('-')[0]).find(l=>l==='mr'||l==='hi');if(own)return own;
   let zone='';try{zone=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}
   return L[0].startsWith('en')&&!L.some(l=>l.endsWith('-in'))&&!/Kolkata|Calcutta/.test(zone)?'en':'mr'}
-/* #hi opens it in Hindi, #to=राहुल_पाटील greets that person, #hi&to=राहुल does both */
+/* #hi opens it in Hindi, #to=राहुल_पाटील greets that person, #hi&to=राहुल does both. The name is only drawn as text; browsers do not send the part after # to the server */
 function link(){const o={};for(const p of location.hash.slice(1).split('&')){if(['mr','hi','en'].includes(p))o.l=p;else if(p.startsWith('to=')){let v=p.slice(3);try{v=decodeURIComponent(v)}catch(e){}o.n=clean(v.replace(/[_+]/g,' '))}}return o}
-{const k=link(),old=i=>{try{return localStorage.getItem(i)}catch(e){}};let l=k.l||old('card-lang');name=k.n||clean(old('card-name'));setLang(['mr','hi','en'].includes(l)?l:phoneLang())}
-addEventListener('hashchange',()=>{const k=link();if(k.n)name=k.n;if(k.l||k.n)setLang(k.l||lang)});
+{const k=link(),old=i=>{try{return localStorage.getItem(i)}catch(e){}};let l=k.l||old('card-lang');name=k.n||'';try{localStorage.removeItem('card-name')}catch(e){}setLang(['mr','hi','en'].includes(l)?l:phoneLang())}
+addEventListener('hashchange',()=>{const k=link();name=k.n||'';setLang(k.l||lang)});
 Promise.all([...Object.entries(ART).map(([k,u])=>{const i=I[k]=new Image();i.src=u;return i.decode?i.decode().catch(()=>new Promise(r=>{if(i.complete)r();else i.onload=i.onerror=r})):new Promise(r=>i.onload=r)}),...['20px Dg'].map(f=>document.fonts.load(f,'नवीन२').catch(()=>{}))]).then(()=>{size();new ResizeObserver(size).observe(stage);wake(FIRST);requestAnimationFrame(frame)});
 }
 </script></body></html>
